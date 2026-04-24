@@ -1,0 +1,484 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Oops! — FoodLane</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    />
+    <style>
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      :root {
+        --brand: #8b5cf6;
+        --brand-dark: #7c3aed;
+        --brand-lt: #f5f3ff;
+        --green: #10b981;
+        --green-lt: #d1fae5;
+        --bg: #0f172a;
+        --white: #1e293b;
+        --text: #f8fafc;
+        --text-2: #e2e8f0;
+        --muted: #94a3b8;
+        --border: #334155;
+        --shadow: 0 2px 16px rgba(0, 0, 0, 0.4);
+        --shadow-md: 0 4px 24px rgba(0, 0, 0, 0.6);
+        --radius: 16px;
+      }
+
+      body {
+        font-family: "Nunito", sans-serif;
+        background: var(--bg);
+        color: var(--text);
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+      }
+
+      /* ── TOPBAR ── */
+      .topbar {
+        background: var(--white);
+        border-bottom: 1px solid var(--border);
+        box-shadow: 0 1px 8px rgba(0, 0, 0, 0.06);
+      }
+      .topbar-inner {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 24px;
+        height: 68px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+      .logo {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        text-decoration: none;
+      }
+      .logo-icon {
+        width: 38px;
+        height: 38px;
+        background: var(--brand);
+        border-radius: 10px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-size: 18px;
+      }
+      .logo-text {
+        font-size: 22px;
+        font-weight: 900;
+        color: var(--text);
+        letter-spacing: -0.5px;
+      }
+      .logo-text span {
+        color: var(--brand);
+      }
+      .nav-links {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .nav-links a {
+        text-decoration: none;
+        color: var(--text-2);
+        font-size: 14px;
+        font-weight: 700;
+        padding: 8px 14px;
+        border-radius: 8px;
+        transition: all 0.2s;
+      }
+      .nav-links a:hover {
+        background: var(--bg);
+        color: var(--brand);
+      }
+
+      /* ── MAIN LAYOUT ── */
+      main {
+        flex: 1;
+        display: grid;
+        grid-template-columns: 1fr 420px;
+        max-width: 1100px;
+        margin: 0 auto;
+        padding: 60px 24px;
+        gap: 40px;
+        align-items: start;
+        width: 100%;
+      }
+
+      /* ── LEFT: ERROR CONTENT ── */
+      /* .error-left {
+      } */
+
+      .error-emoji-wrap {
+        width: 100px;
+        height: 100px;
+        background: var(--brand-lt);
+        border-radius: 28px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 52px;
+        margin-bottom: 28px;
+        box-shadow: 0 4px 20px rgba(252, 92, 4, 0.15);
+      }
+
+      .error-eyebrow {
+        font-size: 12px;
+        font-weight: 800;
+        color: var(--brand);
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        margin-bottom: 10px;
+      }
+
+      .error-heading {
+        font-size: 36px;
+        font-weight: 900;
+        line-height: 1.15;
+        margin-bottom: 16px;
+        letter-spacing: -0.5px;
+      }
+
+      .error-message-box {
+        background: white;
+        border: 1.5px solid var(--border);
+        border-left: 4px solid var(--brand);
+        border-radius: 12px;
+        padding: 18px 20px;
+        font-size: 14px;
+        font-weight: 600;
+        color: var(--text-2);
+        line-height: 1.65;
+        margin-bottom: 36px;
+      }
+
+      .cta-row {
+        display: flex;
+        gap: 14px;
+        flex-wrap: wrap;
+      }
+      .btn-primary {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        background: var(--brand);
+        color: white;
+        padding: 14px 28px;
+        border-radius: 12px;
+        font-weight: 900;
+        font-size: 15px;
+        text-decoration: none;
+        box-shadow: 0 4px 16px rgba(252, 92, 4, 0.25);
+        transition: all 0.2s;
+      }
+      .btn-primary:hover {
+        background: var(--brand-dark);
+        transform: translateY(-1px);
+        box-shadow: 0 8px 24px rgba(252, 92, 4, 0.3);
+      }
+
+      .btn-secondary {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        background: white;
+        color: var(--text-2);
+        padding: 14px 24px;
+        border-radius: 12px;
+        font-weight: 800;
+        font-size: 15px;
+        text-decoration: none;
+        border: 1.5px solid var(--border);
+        transition: all 0.2s;
+      }
+      .btn-secondary:hover {
+        border-color: var(--brand);
+        color: var(--brand);
+        background: var(--brand-lt);
+      }
+
+      /* ── RIGHT: TIPS CARD ── */
+      .tips-panel {
+        background: white;
+        border-radius: var(--radius);
+        box-shadow: var(--shadow-md);
+        overflow: hidden;
+      }
+      .tips-header {
+        background: linear-gradient(135deg, #1c1c1c, #3d3d3d);
+        padding: 22px 24px;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+      .tips-header-icon {
+        width: 40px;
+        height: 40px;
+        background: rgba(255, 255, 255, 0.1);
+        border-radius: 10px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 18px;
+      }
+      .tips-header h3 {
+        font-size: 16px;
+        font-weight: 800;
+        color: white;
+      }
+      .tips-header p {
+        font-size: 12px;
+        color: rgba(255, 255, 255, 0.6);
+        font-weight: 600;
+        margin-top: 2px;
+      }
+
+      .tip-list {
+        padding: 8px 0;
+      }
+      .tip-item {
+        display: flex;
+        align-items: flex-start;
+        gap: 14px;
+        padding: 18px 24px;
+        border-bottom: 1px solid var(--border);
+        transition: background 0.15s;
+      }
+      .tip-item:last-child {
+        border-bottom: none;
+      }
+      .tip-item:hover {
+        background: var(--bg);
+      }
+      .tip-num {
+        width: 28px;
+        height: 28px;
+        background: var(--brand-lt);
+        color: var(--brand);
+        border-radius: 8px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 13px;
+        font-weight: 900;
+        flex-shrink: 0;
+      }
+      .tip-content h4 {
+        font-size: 14px;
+        font-weight: 800;
+        margin-bottom: 4px;
+      }
+      .tip-content p {
+        font-size: 13px;
+        color: var(--muted);
+        font-weight: 600;
+        line-height: 1.5;
+      }
+
+      /* Sample restaurants quick-try */
+      .sample-section {
+        margin-top: 20px;
+        background: white;
+        border-radius: var(--radius);
+        box-shadow: var(--shadow);
+        padding: 20px 24px;
+      }
+      .sample-section-title {
+        font-size: 14px;
+        font-weight: 800;
+        color: var(--text-2);
+        margin-bottom: 14px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .sample-section-title i {
+        color: var(--brand);
+      }
+      .sample-chips {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+      .sample-chip {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 8px 14px;
+        background: var(--bg);
+        border: 1.5px solid var(--border);
+        border-radius: 50px;
+        font-size: 13px;
+        font-weight: 700;
+        color: var(--text-2);
+        text-decoration: none;
+        transition: all 0.2s;
+      }
+      .sample-chip:hover {
+        background: var(--brand-lt);
+        border-color: var(--brand);
+        color: var(--brand);
+      }
+
+      /* ── FOOTER ── */
+      footer {
+        background: white;
+        border-top: 1px solid var(--border);
+        padding: 24px;
+      }
+      .footer-inner {
+        max-width: 1200px;
+        margin: 0 auto;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 12px;
+      }
+      .footer-logo {
+        font-size: 18px;
+        font-weight: 900;
+      }
+      .footer-logo span {
+        color: var(--brand);
+      }
+      .footer-copy {
+        font-size: 13px;
+        color: var(--muted);
+        font-weight: 600;
+      }
+
+      @media (max-width: 860px) {
+        main {
+          grid-template-columns: 1fr;
+          padding: 36px 20px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="topbar-inner">
+        <a class="logo" href="/">
+          <div class="logo-icon"><i class="fa-solid fa-utensils"></i></div>
+          <span class="logo-text">Food<span>Lane</span></span>
+        </a>
+        <nav class="nav-links">
+          <a href="/">Home</a>
+          <a href="/recommend">Search</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <!-- LEFT -->
+      <div class="error-left">
+        <div class="error-emoji-wrap">😕</div>
+        <div class="error-eyebrow">No Results Found</div>
+        <h1 class="error-heading">
+          We couldn't find<br />what you're looking for
+        </h1>
+        <div class="error-message-box">{{ message }}</div>
+        <div class="cta-row">
+          <a href="/recommend" class="btn-primary">
+            <i class="fa-solid fa-magnifying-glass"></i> Try Again
+          </a>
+          <a href="/" class="btn-secondary">
+            <i class="fa-solid fa-house"></i> Go to Home
+          </a>
+        </div>
+      </div>
+
+      <!-- RIGHT -->
+      <div>
+        <div class="tips-panel">
+          <div class="tips-header">
+            <div class="tips-header-icon">💡</div>
+            <div>
+              <h3>Here's how to fix it</h3>
+              <p>Follow these steps for better results</p>
+            </div>
+          </div>
+          <div class="tip-list">
+            <div class="tip-item">
+              <div class="tip-num">1</div>
+              <div class="tip-content">
+                <h4>Check the restaurant name</h4>
+                <p>
+                  Make sure the name matches exactly. Try "Jalsa" instead of
+                  "Jalsa restaurant".
+                </p>
+              </div>
+            </div>
+            <div class="tip-item">
+              <div class="tip-num">2</div>
+              <div class="tip-content">
+                <h4>Select "Any Cuisine"</h4>
+                <p>
+                  Removing the cuisine filter gives you a much wider pool of
+                  results to choose from.
+                </p>
+              </div>
+            </div>
+            <div class="tip-item">
+              <div class="tip-num">3</div>
+              <div class="tip-content">
+                <h4>Increase your budget</h4>
+                <p>
+                  A tight budget cap filters out many restaurants. Try "Any
+                  Budget" first.
+                </p>
+              </div>
+            </div>
+            <div class="tip-item">
+              <div class="tip-num">4</div>
+              <div class="tip-content">
+                <h4>Lower the minimum rating</h4>
+                <p>
+                  A 4.5+ rating is very strict. Try "Any Rating" to see all
+                  similar options.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="sample-section">
+          <div class="sample-section-title">
+            <i class="fa-solid fa-bolt"></i> Try these popular restaurants
+          </div>
+          <div class="sample-chips">
+            <a href="/recommend" class="sample-chip">🍛 Jalsa</a>
+            <a href="/recommend" class="sample-chip">🍜 Spice Elephant</a>
+            <a href="/recommend" class="sample-chip">🍖 Barbeque Nation</a>
+            <a href="/recommend" class="sample-chip">🍱 Paradise</a>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <footer>
+      <div class="footer-inner">
+        <div class="footer-logo">Food<span>Lane</span></div>
+        <div class="footer-copy">
+          © 2026 FoodLane · Developed by Bilal Mirje.
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
